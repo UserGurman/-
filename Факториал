@@ -1,0 +1,66 @@
+import math
+
+def factorial_custom(n):
+    """
+    Вычисляет факториал числа n рекурсивно (для демонстрации).
+    Для больших чисел лучше использовать math.factorial()
+    """
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * factorial_custom(n - 1)
+
+def get_valid_number():
+    """
+    Запрашивает у пользователя ввод положительного целого числа
+    с обработкой ошибок.
+    """
+    while True:
+        try:
+            user_input = input("Введите положительное целое число: ")
+            number = int(user_input)
+            
+            if number < 0:
+                print("Ошибка: число должно быть положительным. Попробуйте снова.")
+                continue
+            
+            return number
+            
+        except ValueError:
+            print("Ошибка: введите целое число. Попробуйте снова.")
+
+def main():
+    print("=== Калькулятор факториала ===")
+    print("Программа вычисляет факториал положительного целого числа.")
+    print()
+    
+    # Получаем число с обработкой ошибок
+    number = get_valid_number()
+    
+    # Вычисляем факториал с помощью встроенной функции math.factorial (оптимизированно)
+    try:
+        # Используем math.factorial для больших чисел (оптимизация)
+        result_math = math.factorial(number)
+        print(f"\nФакториал числа {number} (через math.factorial) = {result_math}")
+        
+        # Для демонстрации также вычисляем через собственную функцию
+        # (для больших чисел это может быть медленно, поэтому ограничим)
+        if number <= 20:  # Для чисел больше 20 рекурсия может быть медленной
+            result_custom = factorial_custom(number)
+            print(f"Факториал числа {number} (через рекурсивную функцию) = {result_custom}")
+        else:
+            print(f"Для чисел > 20 используется оптимизированная функция math.factorial")
+            
+        # Выводим информацию о количестве цифр в результате
+        digits = len(str(result_math))
+        print(f"Количество цифр в результате: {digits}")
+        
+    except OverflowError:
+        print("Ошибка: число слишком большое для вычисления факториала.")
+    except RecursionError:
+        print("Ошибка: превышена глубина рекурсии. Используйте math.factorial.")
+    except Exception as e:
+        print(f"Произошла непредвиденная ошибка: {e}")
+
+if __name__ == "__main__":
+    main()
